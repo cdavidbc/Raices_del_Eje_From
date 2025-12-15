@@ -1,0 +1,111 @@
+<section class="upload-property">
+  <h1>Subir propiedad</h1>
+  <form (ngSubmit)="submit()" class="card property-form">
+    <div class="form-grid">
+      <div>
+        <label>Tipo de transacción</label>
+        <select [(ngModel)]="saleType" name="saleType" required>
+          <option value="">Seleccione</option>
+          <option *ngFor="let s of saleTypes" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+      <div>
+        <label>Tipo de propiedad</label>
+        <select [(ngModel)]="propertyType" name="propertyType" required>
+          <option value="">Seleccione</option>
+          <option *ngFor="let p of propertyTypes" [value]="p">{{ p }}</option>
+        </select>
+      </div>
+      <div class="full-width">
+        <label>Dirección</label>
+        <input type="text" [(ngModel)]="address" name="address" required />
+      </div>
+      <div>
+        <label>Coordenadas (lat,lng)</label>
+        <input type="text" [(ngModel)]="coordinates" name="coordinates" placeholder="Ej. 4.5383,-75.6757" />
+      </div>
+      <div>
+        <label>Fotos de la propiedad</label>
+        <input type="file" (change)="onPhotoChange($event)" multiple />
+      </div>
+      <div>
+        <label>Planos (si aplica)</label>
+        <input type="file" (change)="onPlanChange($event)" multiple />
+      </div>
+      <div>
+        <label>Video (URL de YouTube)</label>
+        <input type="url" [(ngModel)]="videoUrl" name="videoUrl" />
+      </div>
+      <div>
+        <label>Recorrido virtual (URL)</label>
+        <input type="url" [(ngModel)]="tourUrl" name="tourUrl" />
+      </div>
+      <div>
+        <label>Número de referencia</label>
+        <input type="text" [(ngModel)]="reference" name="reference" />
+      </div>
+      <div class="full-width">
+        <label>Título de la propiedad</label>
+        <input type="text" [(ngModel)]="title" name="title" required />
+      </div>
+      <div class="full-width">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="description" name="description" rows="3"></textarea>
+      </div>
+      <div>
+        <label>Email de contacto</label>
+        <input type="email" [(ngModel)]="email" name="email" />
+      </div>
+      <div>
+        <label>Teléfono de contacto</label>
+        <input type="text" [(ngModel)]="phone" name="phone" />
+      </div>
+      <div>
+        <label>Área privada (m²)</label>
+        <input type="number" [(ngModel)]="areaPrivada" name="areaPrivada" min="0" />
+      </div>
+      <div>
+        <label>Área construida (m²)</label>
+        <input type="number" [(ngModel)]="areaConstruida" name="areaConstruida" min="0" />
+      </div>
+      <div>
+        <label>Habitaciones</label>
+        <input type="number" [(ngModel)]="rooms" name="rooms" min="0" />
+      </div>
+      <div>
+        <label>Baños</label>
+        <input type="number" [(ngModel)]="bathrooms" name="bathrooms" min="0" />
+      </div>
+      <div>
+        <label>Baños sociales</label>
+        <input type="number" [(ngModel)]="halfBaths" name="halfBaths" min="0" />
+      </div>
+      <div>
+        <label>Niveles</label>
+        <input type="number" [(ngModel)]="levels" name="levels" min="0" />
+      </div>
+      <div>
+        <label>Estrato</label>
+        <input type="number" [(ngModel)]="estrato" name="estrato" min="1" max="6" />
+      </div>
+      <div>
+        <label>Año de construcción</label>
+        <input type="number" [(ngModel)]="yearBuilt" name="yearBuilt" />
+      </div>
+      <div>
+        <label>Valor administración</label>
+        <input type="number" [(ngModel)]="adminFee" name="adminFee" />
+      </div>
+      <div>
+        <label>Precio</label>
+        <input type="number" [(ngModel)]="price" name="price" />
+      </div>
+      <div>
+        <label><input type="checkbox" [(ngModel)]="negotiable" name="negotiable" /> Precio negociable</label>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn-primary">Guardar propiedad</button>
+    </div>
+  </form>
+</section>

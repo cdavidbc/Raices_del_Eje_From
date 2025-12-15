@@ -1,0 +1,9 @@
+<div class="carousel-wrapper">
+  <button class="arrow left" (click)="prev()" [disabled]="currentSlide === 0">&#x2039;</button>
+  <div class="carousel-cards">
+    <div class="cards-grid">
+      <app-property-card *ngFor="let property of visibleProperties" [data]="property"></app-property-card>
+    </div>
+  </div>
+  <button class="arrow right" (click)="next()" [disabled]="currentSlide === maxSlide">&#x203A;</button>
+</div>

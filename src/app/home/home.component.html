@@ -1,0 +1,61 @@
+<!-- Hero section with slogan and chat-style search bar -->
+<section class="hero">
+  <div class="container hero-content">
+    <h1>Descubre tu próximo hogar</h1>
+    <p class="subtitle">Encuentra propiedades en Armenia, Pereira, Manizales, Medellín y el Norte del Valle</p>
+    <app-search-bar></app-search-bar>
+  </div>
+</section>
+
+<!-- Featured properties carousel -->
+<section class="featured-properties">
+  <div class="container">
+    <h2>Propiedades destacadas</h2>
+    <app-carousel [properties]="properties"></app-carousel>
+  </div>
+</section>
+
+<!-- Call to action buttons -->
+<section class="cta-section">
+  <div class="container cta-grid">
+    <a class="cta-card" routerLink="/explorar">
+      <h3>Explora más de 2000 propiedades</h3>
+      <p>Filtra y encuentra el inmueble perfecto para ti</p>
+    </a>
+    <a class="cta-card" routerLink="/pqr">
+      <h3>PQRs</h3>
+      <p>Radica tus peticiones, quejas o reclamos</p>
+    </a>
+    <a class="cta-card" routerLink="/big-data">
+      <h3>Big Data</h3>
+      <p>Accede a datos y tendencias del mercado inmobiliario</p>
+    </a>
+  </div>
+</section>
+
+<!-- Blog preview section (optional) -->
+<section class="blog-preview">
+  <div class="container">
+    <h2>Últimos artículos del blog</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Guía para comprar tu primera casa</h3>
+        <p class="date">Publicado el 20/11/2025</p>
+        <p>Consejos y pasos clave que debes conocer antes de adquirir tu vivienda.</p>
+        <a routerLink="/blog" class="read-more">Leer más</a>
+      </div>
+      <div class="card">
+        <h3>¿Cómo calcular el valor de tu propiedad?</h3>
+        <p class="date">Publicado el 10/11/2025</p>
+        <p>Descubre los factores que influyen en el precio de un inmueble.</p>
+        <a routerLink="/blog" class="read-more">Leer más</a>
+      </div>
+      <div class="card">
+        <h3>Inversión inmobiliaria en el Eje Cafetero</h3>
+        <p class="date">Publicado el 05/10/2025</p>
+        <p>Por qué invertir en Armenia, Pereira y Manizales es una buena opción.</p>
+        <a routerLink="/blog" class="read-more">Leer más</a>
+      </div>
+    </div>
+  </div>
+</section>

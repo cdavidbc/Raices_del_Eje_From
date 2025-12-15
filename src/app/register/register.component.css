@@ -1,0 +1,35 @@
+.register-page {
+  padding: 2rem 0;
+}
+
+.register-card {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.register-card h2 {
+  margin-top: 0;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.finish-message {
+  text-align: center;
+}
+
+.finish-message p {
+  margin-bottom: 0.5rem;
+}

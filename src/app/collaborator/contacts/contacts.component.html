@@ -1,0 +1,30 @@
+<section class="contacts-page">
+  <h1>Contactos</h1>
+  <div class="filters">
+    <label>Filtrar por grupo</label>
+    <select [(ngModel)]="selectedGroup">
+      <option *ngFor="let g of groups" [value]="g">{{ g }}</option>
+    </select>
+  </div>
+  <table class="contacts-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Grupo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let contact of filteredContacts">
+        <td><input type="checkbox" [(ngModel)]="contact.selected" /></td>
+        <td>{{ contact.name }}</td>
+        <td>{{ contact.email }}</td>
+        <td>{{ contact.group }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="actions">
+    <button class="btn-primary" (click)="sendMail()">Enviar correo masivo</button>
+  </div>
+</section>

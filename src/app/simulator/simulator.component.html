@@ -1,0 +1,140 @@
+<section class="simulator">
+  <div class="container">
+    <h1>Calcula el valor de tu propiedad en segundos</h1>
+    <p>
+      Con los datos que escribas vamos a recorrer el sector, buscar propiedades similares,
+      calcular los parámetros estadísticos y decirte cuánto puede valer tu propiedad a costo de mercado real.
+    </p>
+    <form (ngSubmit)="calculate()" #simForm="ngForm" class="sim-form card">
+      <div class="form-grid">
+        <!-- Property type -->
+        <div>
+          <label>Tipo de propiedad</label>
+          <select [(ngModel)]="propertyType" name="propertyType" required>
+            <option value="">Seleccione una opción</option>
+            <option *ngFor="let type of propertyTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
+        <!-- Department and municipality -->
+        <div>
+          <label>Departamento</label>
+          <select [(ngModel)]="department" name="department" required>
+            <option value="">Seleccione un departamento</option>
+            <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+          </select>
+        </div>
+        <div>
+          <label>Municipio</label>
+          <select [(ngModel)]="municipality" name="municipality" [disabled]="!department" required>
+            <option value="">Seleccione un municipio</option>
+            <option *ngFor="let mun of municipalities" [value]="mun">{{ mun }}</option>
+          </select>
+        </div>
+        <!-- Address -->
+        <div class="full-width">
+          <label>Dirección</label>
+          <input type="text" [(ngModel)]="address" name="address" required />
+        </div>
+        <!-- Material type -->
+        <div>
+          <label>Material de construcción</label>
+          <select [(ngModel)]="material" name="material">
+            <option value="">Seleccione</option>
+            <option *ngFor="let m of materialTypes" [value]="m">{{ m }}</option>
+          </select>
+          <input *ngIf="material === 'Otro'" type="text" [(ngModel)]="otherMaterial" name="otherMaterial" placeholder="Especificar otro material" />
+        </div>
+        <!-- Rooms and bathrooms -->
+        <div>
+          <label>Número de habitaciones</label>
+          <input type="number" [(ngModel)]="rooms" name="rooms" min="0" />
+        </div>
+        <div>
+          <label>Número de baños</label>
+          <input type="number" [(ngModel)]="bathrooms" name="bathrooms" min="0" />
+        </div>
+        <div>
+          <label>Baños privados</label>
+          <input type="number" [(ngModel)]="privateBathrooms" name="privateBathrooms" min="0" />
+        </div>
+        <!-- Kitchen -->
+        <div>
+          <label>Tipo de cocina</label>
+          <select [(ngModel)]="kitchenType" name="kitchenType">
+            <option value="">Seleccione</option>
+            <option *ngFor="let k of kitchenTypes" [value]="k">{{ k }}</option>
+          </select>
+        </div>
+        <!-- Conjunto cerrado -->
+        <div>
+          <label>Conjunto cerrado</label>
+          <select [(ngModel)]="conjuntoCerrado" name="conjuntoCerrado">
+            <option value="">Seleccione</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div *ngIf="conjuntoCerrado === 'Sí'">
+          <label>¿Cuenta con vigilancia?</label>
+          <select [(ngModel)]="vigilancia" name="vigilancia">
+            <option value="">Seleccione</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <!-- Estrato -->
+        <div>
+          <label>Estrato</label>
+          <select [(ngModel)]="estrato" name="estrato">
+            <option value="">Seleccione</option>
+            <option *ngFor="let s of [1,2,3,4,5,6]" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+        <!-- Zones -->
+        <div class="full-width">
+          <label>Zonas comunes</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" [(ngModel)]="zones.piscina" name="piscina" /> Piscina</label>
+            <label><input type="checkbox" [(ngModel)]="zones.turco" name="turco" /> Turco</label>
+            <label><input type="checkbox" [(ngModel)]="zones.juegos" name="juegos" /> Zona de juegos</label>
+          </div>
+        </div>
+        <!-- Construction stage -->
+        <div>
+          <label>Estado de la construcción</label>
+          <select [(ngModel)]="etapaConstruccion" name="etapaConstruccion">
+            <option value="">Seleccione</option>
+            <option *ngFor="let e of etapas" [value]="e">{{ e }}</option>
+          </select>
+        </div>
+        <!-- Age -->
+        <div>
+          <label>Años de construcción</label>
+          <input type="number" [(ngModel)]="age" name="age" min="0" />
+        </div>
+        <!-- Description -->
+        <div class="full-width">
+          <label>Descripción</label>
+          <textarea [(ngModel)]="description" name="description" rows="3" placeholder="Información importante sobre tu propiedad"></textarea>
+        </div>
+        <!-- Photos -->
+        <div class="full-width">
+          <label>Adjuntar fotos (opcional)</label>
+          <input type="file" (change)="onPhotoChange($event)" multiple />
+        </div>
+      </div>
+      <button class="btn-primary" type="submit" [disabled]="!simForm.valid">Calcular valor</button>
+    </form>
+    <!-- Result section -->
+    <div class="result" *ngIf="result">
+      <ng-container *ngIf="premium; else simple">
+        <p>Descarga el informe detallado de tu avaluó:</p>
+        <a href="assets/modelo-avaluo.pdf" download class="btn-secondary">Descargar informe</a>
+      </ng-container>
+      <ng-template #simple>
+        <p>El valor aproximado de tu propiedad es:</p>
+        <p class="estimated-value">{{ result }}</p>
+      </ng-template>
+    </div>
+  </div>
+</section>

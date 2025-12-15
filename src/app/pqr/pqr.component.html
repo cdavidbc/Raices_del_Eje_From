@@ -1,0 +1,49 @@
+<section class="pqr-page">
+  <div class="container">
+    <div class="pqr-card card">
+      <h2 *ngIf="step === 0">Radicar PQR</h2>
+      <h2 *ngIf="step === 1">Describe tu solicitud</h2>
+      <h2 *ngIf="step === 2">PQR radicada</h2>
+      <!-- Step 0: identification form -->
+      <div *ngIf="step === 0">
+        <label>Tipo de identificación</label>
+        <select [(ngModel)]="idType" name="idType" required>
+          <option value="">Seleccione</option>
+          <option *ngFor="let t of idTypes" [value]="t">{{ t }}</option>
+        </select>
+        <label>Número de identificación</label>
+        <input type="text" [(ngModel)]="idNumber" name="idNumber" required />
+        <label>Nombres</label>
+        <input type="text" [(ngModel)]="names" name="names" required />
+        <label>Apellidos</label>
+        <input type="text" [(ngModel)]="lastNames" name="lastNames" required />
+        <label>Número de contacto</label>
+        <input type="text" [(ngModel)]="contact" name="contact" required />
+        <label>Correo electrónico</label>
+        <input type="email" [(ngModel)]="email" name="email" required />
+        <label>Confirmar correo</label>
+        <input type="email" [(ngModel)]="confirmEmail" name="confirmEmail" required />
+        <div class="actions">
+          <button class="btn-primary" (click)="onNext()" [disabled]="!idType || !idNumber || !names || !lastNames || !contact || !email || email !== confirmEmail">Siguiente</button>
+        </div>
+      </div>
+      <!-- Step 1: PQR details -->
+      <div *ngIf="step === 1">
+        <label>Describe tu PQR</label>
+        <textarea [(ngModel)]="pqrMessage" name="pqrMessage" rows="5" required></textarea>
+        <label>Adjuntar documentos (opcional)</label>
+        <input type="file" (change)="onFileChange($event)" multiple />
+        <div class="actions">
+          <button class="btn-secondary" (click)="onPrev()">Atrás</button>
+          <button class="btn-primary" (click)="onRadicar()" [disabled]="!pqrMessage">Radicar</button>
+        </div>
+      </div>
+      <!-- Step 2: Confirmation -->
+      <div *ngIf="step === 2" class="confirmation">
+        <p>Tu PQR ha sido radicada exitosamente.</p>
+        <p>Número de radicado: <strong>{{ radicado }}</strong></p>
+        <p>Recibirás un correo con la información de seguimiento.</p>
+      </div>
+    </div>
+  </div>
+</section>

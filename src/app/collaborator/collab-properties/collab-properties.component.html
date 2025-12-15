@@ -1,0 +1,40 @@
+<section class="collab-properties-page">
+  <h1>Propiedades</h1>
+  <table class="collab-table">
+    <thead>
+      <tr>
+        <th>Imagen</th>
+        <th>Título / Referencia</th>
+        <th>Destacar</th>
+        <th>Compartir</th>
+        <th>Marketplace</th>
+        <th>Contactos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of properties">
+        <td><img [src]="p.image" [alt]="p.title" class="thumb" /></td>
+        <td>
+          <strong>{{ p.title }}</strong><br />
+          <small>{{ p.reference }}</small>
+        </td>
+        <td>
+          <button (click)="toggleStar(p)" [class.active]="p.starred" class="icon-button" title="Marcar como destacada">
+            ★
+          </button>
+        </td>
+        <td>
+          <button (click)="toggleShared(p)" [class.active]="p.shared" class="icon-button" title="Compartir con plataformas">
+            ✓
+          </button>
+        </td>
+        <td>
+          <button (click)="toggleMarketplace(p)" [class.active]="p.marketplace" class="icon-button" title="Publicar en Marketplace">
+            ✔
+          </button>
+        </td>
+        <td>{{ p.contacts }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

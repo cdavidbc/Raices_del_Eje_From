@@ -1,0 +1,14 @@
+.big-data-page {
+  padding: 2rem 0;
+}
+.big-data-page h1 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+.big-data-page ul {
+  list-style: disc;
+  margin-left: 1.5rem;
+}
+.big-data-page li {
+  margin-bottom: 0.5rem;
+}

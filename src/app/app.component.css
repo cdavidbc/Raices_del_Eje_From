@@ -1,0 +1,25 @@
+.content-wrapper {
+  min-height: calc(100vh - 120px);
+  /* subtract footer height */
+  display: flex;
+  flex-direction: column;
+}
+
+footer.footer {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer.footer a {
+  color: #fff;
+  margin: 0 0.3rem;
+  text-decoration: underline;
+}
+
+footer.footer .copy {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}

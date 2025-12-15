@@ -1,0 +1,27 @@
+<div class="search-bar-card card">
+  <h3>¿Qué propiedad estás buscando?</h3>
+  <p class="search-subtitle">Puedes escribir tus criterios o hacer una pregunta y nuestro agente inteligente te ayudará.</p>
+  <div class="search-input-wrapper">
+    <input type="text" placeholder="Describe la propiedad, ubicación, características…" [(ngModel)]="query">
+  </div>
+  <div class="filters">
+    <select [(ngModel)]="propertyType">
+      <option value="">Tipo de propiedad</option>
+      <option value="Apartamento">Apartamento</option>
+      <option value="Casa">Casa</option>
+      <option value="Lote">Lote</option>
+      <option value="Finca">Finca</option>
+      <option value="Chalet">Chalet</option>
+      <option value="Otro">Otro</option>
+    </select>
+    <select [(ngModel)]="department">
+      <option value="">Departamento</option>
+      <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+    </select>
+    <select [(ngModel)]="municipality" [disabled]="!department">
+      <option value="">Municipio</option>
+      <option *ngFor="let mun of municipalities" [value]="mun">{{ mun }}</option>
+    </select>
+    <button class="btn-primary" (click)="onSearch()">Buscar</button>
+  </div>
+</div>

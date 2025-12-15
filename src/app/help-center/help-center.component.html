@@ -1,0 +1,23 @@
+<section class="help-center">
+  <div class="container">
+    <h1>Centro de ayuda</h1>
+    <p>Encuentra respuestas a tus dudas, radica solicitudes o conversa con nuestro asistente virtual.</p>
+    <div class="help-grid">
+      <div class="card">
+        <h3>Radicar PQR</h3>
+        <p>¿Tienes una petición, queja o reclamo? Haz clic aquí para diligenciar el formulario.</p>
+        <a routerLink="/pqr" class="btn-primary">Radicar PQR</a>
+      </div>
+      <div class="card">
+        <h3>Guías y blogs</h3>
+        <p>Aprende sobre procesos legales, estudio de títulos, compra, venta y arriendo.</p>
+        <a routerLink="/blog" class="btn-secondary">Ver artículos</a>
+      </div>
+      <div class="card">
+        <h3>Asistente en línea</h3>
+        <p>Chatea con nuestro agente virtual para resolver tus preguntas al instante.</p>
+        <button (click)="openChat()" class="btn-secondary">Iniciar chat</button>
+      </div>
+    </div>
+  </div>
+</section>

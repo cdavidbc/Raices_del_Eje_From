@@ -1,0 +1,64 @@
+<section class="register-page">
+  <div class="container">
+    <div class="register-card card">
+      <h2 *ngIf="step === 0">Registrarse</h2>
+      <h2 *ngIf="step === 1">Datos personales</h2>
+      <h2 *ngIf="step === 2">Datos de ingreso</h2>
+      <h2 *ngIf="step === 3">Registro en proceso</h2>
+      <!-- Step 0: select user type and role -->
+      <div *ngIf="step === 0">
+        <p>Selecciona si eres colaborador o usuario:</p>
+        <div class="radio-group">
+          <label><input type="radio" [(ngModel)]="userType" name="userType" value="colaborador" /> Colaborador</label>
+          <label><input type="radio" [(ngModel)]="userType" name="userType" value="usuario" /> Usuario</label>
+        </div>
+        <div *ngIf="userType === 'usuario'">
+          <p>¿Qué tipo de usuario eres?</p>
+          <div class="radio-group">
+            <label><input type="radio" [(ngModel)]="role" name="role" value="comprador" /> Comprador</label>
+            <label><input type="radio" [(ngModel)]="role" name="role" value="inmobiliaria" /> Inmobiliaria</label>
+            <label><input type="radio" [(ngModel)]="role" name="role" value="constructora" /> Constructora</label>
+            <label><input type="radio" [(ngModel)]="role" name="role" value="avaluador" /> Avaluador</label>
+            <label><input type="radio" [(ngModel)]="role" name="role" value="arrendador" /> Arrendador</label>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" (click)="nextStep()" [disabled]="(userType === '') || (userType === 'usuario' && role === '')">Siguiente</button>
+        </div>
+      </div>
+      <!-- Step 1: personal data -->
+      <div *ngIf="step === 1">
+        <label>Nombres</label>
+        <input type="text" [(ngModel)]="names" name="names" required />
+        <label>Apellidos</label>
+        <input type="text" [(ngModel)]="lastNames" name="lastNames" required />
+        <label>Fecha de nacimiento</label>
+        <input type="date" [(ngModel)]="birthDate" name="birthDate" required />
+        <label>Usuario / Apodo</label>
+        <input type="text" [(ngModel)]="nickname" name="nickname" required />
+        <div class="actions">
+          <button class="btn-secondary" (click)="prevStep()">Atrás</button>
+          <button class="btn-primary" (click)="nextStep()" [disabled]="!names || !lastNames || !birthDate || !nickname">Siguiente</button>
+        </div>
+      </div>
+      <!-- Step 2: login data -->
+      <div *ngIf="step === 2">
+        <label>Correo electrónico</label>
+        <input type="email" [(ngModel)]="email" name="email" required />
+        <label>Contraseña</label>
+        <input type="password" [(ngModel)]="password" name="password" required />
+        <label>Confirmar contraseña</label>
+        <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required />
+        <div class="actions">
+          <button class="btn-secondary" (click)="prevStep()">Atrás</button>
+          <button class="btn-primary" (click)="finish()" [disabled]="!email || !password || password !== confirmPassword">Registrarse</button>
+        </div>
+      </div>
+      <!-- Step 3: finish message -->
+      <div *ngIf="step === 3" class="finish-message">
+        <p>Registro en proceso. Solo falta verificar tu correo electrónico.</p>
+        <p>Revisa tu bandeja de entrada y sigue las instrucciones para activar tu cuenta.</p>
+      </div>
+    </div>
+  </div>
+</section>

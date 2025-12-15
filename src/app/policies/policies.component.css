@@ -1,0 +1,11 @@
+.policies-page {
+  padding: 2rem 0;
+}
+.policies-page h1 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+.policies-page p {
+  margin-bottom: 1rem;
+  color: #555;
+}

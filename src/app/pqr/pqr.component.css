@@ -1,0 +1,23 @@
+.pqr-page {
+  padding: 2rem 0;
+}
+
+.pqr-card {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.pqr-card h2 {
+  color: var(--primary-color);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.confirmation {
+  text-align: center;
+}

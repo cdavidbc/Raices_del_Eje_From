@@ -1,0 +1,18 @@
+<section class="login-page">
+  <div class="login-card card">
+    <h2>Iniciar sesión</h2>
+    <form (ngSubmit)="login()">
+      <label>Correo electrónico</label>
+      <input type="email" [(ngModel)]="email" name="email" required />
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="password" name="password" required />
+      <button type="submit" class="btn-primary">Ingresar</button>
+    </form>
+    <p class="social-title">O ingresa con:</p>
+    <div class="social-buttons">
+      <button class="btn-secondary">Google</button>
+      <button class="btn-secondary">Microsoft</button>
+    </div>
+    <p class="register-link">¿Aún no tienes cuenta? <a routerLink="/registro">Regístrate</a></p>
+  </div>
+</section>

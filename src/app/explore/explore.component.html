@@ -1,0 +1,15 @@
+<section class="explore-header">
+  <div class="container">
+    <h1>Explorar propiedades</h1>
+    <p>Usa los filtros para encontrar entre nuestras más de 2000 propiedades.</p>
+    <app-search-bar></app-search-bar>
+  </div>
+</section>
+
+<section class="explore-results">
+  <div class="container">
+    <div class="cards-grid">
+      <app-property-card *ngFor="let property of properties" [data]="property"></app-property-card>
+    </div>
+  </div>
+</section>

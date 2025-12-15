@@ -1,0 +1,43 @@
+.collab-properties-page h1 {
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.collab-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.collab-table th, .collab-table td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.thumb {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+}
+
+.icon-button {
+  background: #eee;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.3rem 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.icon-button.active {
+  background-color: var(--secondary-color);
+  color: #fff;
+}
+
+.icon-button:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}

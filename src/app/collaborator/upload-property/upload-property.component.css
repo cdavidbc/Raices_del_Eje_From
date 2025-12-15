@@ -1,0 +1,24 @@
+.upload-property h1 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.property-form {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  margin-top: 1rem;
+  text-align: right;
+}

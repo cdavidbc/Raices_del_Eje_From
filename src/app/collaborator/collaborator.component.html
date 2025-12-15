@@ -1,0 +1,20 @@
+<div class="collab-layout">
+  <aside class="sidebar" [class.closed]="!navOpen">
+    <div class="sidebar-header">
+      <img src="assets/logo.png" alt="Logo" class="sidebar-logo" />
+      <span class="sidebar-title">Colaborador</span>
+      <button class="close-btn" (click)="toggleNav()">×</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/colaborador/dashboard" routerLinkActive="active" (click)="navOpen = false">Inicio</a>
+      <a routerLink="/colaborador/subir-propiedad" routerLinkActive="active" (click)="navOpen = false">Subir propiedad</a>
+      <a routerLink="/colaborador/propiedades" routerLinkActive="active" (click)="navOpen = false">Propiedades</a>
+      <a routerLink="/colaborador/contactos" routerLinkActive="active" (click)="navOpen = false">Contactos</a>
+      <a routerLink="/colaborador/marketing" routerLinkActive="active" (click)="navOpen = false">Marketing</a>
+    </nav>
+  </aside>
+  <div class="collab-content">
+    <button class="menu-toggle" (click)="toggleNav()">☰</button>
+    <router-outlet></router-outlet>
+  </div>
+</div>

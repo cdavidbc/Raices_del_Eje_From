@@ -1,0 +1,25 @@
+.contacts-page h1 {
+  color: var(--primary-color);
+  margin-top: 0;
+}
+
+.filters {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.contacts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.contacts-table th, .contacts-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+.actions {
+  margin-top: 1rem;
+  text-align: right;
+}
